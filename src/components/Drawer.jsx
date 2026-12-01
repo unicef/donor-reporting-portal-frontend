@@ -242,22 +242,6 @@ export default function ConnectedDrawer({ mobileOpen = false, onClose, showDrawe
                 {navButton(SEARCH_REPORTS, 'Reports', AssessmentOutlinedIcon)}
                 {navButton(POOLED_GRANTS, 'Pooled Grants', LayersOutlinedIcon)}
                 {navButton(THEMATIC_GRANTS, 'Thematic Grants', CategoryOutlinedIcon)}
-                <ListItemButton
-                  onClick={() => {
-                    // The route change updates the selected menu item. Dispatching it here
-                    // would re-render the still-mounted report page and fire a search for
-                    // the new page before navigation finishes.
-                    navigate('/gavi');
-                    if (onClose) {
-                      onClose();
-                    }
-                  }}
-                >
-                  <ListItemIcon>
-                    <ArrowForwardOutlinedIcon fontSize="small" />
-                  </ListItemIcon>
-                  <ListItemText primary="Gavi" />
-                </ListItemButton>
               </>
             )}
 
@@ -269,8 +253,8 @@ export default function ConnectedDrawer({ mobileOpen = false, onClose, showDrawe
                 {navButton(GAVI_STATEMENTS_ACC, 'Gavi Statements of Account', ReceiptLongOutlinedIcon)}
                 <ListItemButton
                   onClick={() => {
-                    // See the Gavi link above: let the route drive menu selection so a
-                    // report fetch is never started against a donor that isn't loaded.
+                    // See the Gavi portal link in the footer: let the route drive menu
+                    // selection so a report fetch is never started against a donor that isn't loaded.
                     navigate('/');
                     if (onClose) {
                       onClose();
@@ -307,13 +291,31 @@ export default function ConnectedDrawer({ mobileOpen = false, onClose, showDrawe
               </ListItemIcon>
               <ListItemText primary="User Management" />
             </ListItemButton>
-            {isSuperUser && navButton(ADMIN, 'Admin console', AdminPanelSettingsOutlinedIcon)}
-            {!isGaviSection && isUnicefUser && navButton(TRAINING_LINK, 'Training material', MenuBookOutlinedIcon)}
           </List>
         </Box>
 
         <Box className={classes.footer}>
-          {isSuperUser && (
+          {!isGaviSection && (
+            <ListItemButton
+              onClick={() => {
+                // The route change updates the selected menu item. Dispatching it here
+                // would re-render the still-mounted report page and fire a search for
+                // the new page before navigation finishes.
+                navigate('/gavi');
+                if (onClose) {
+                  onClose();
+                }
+              }}
+            >
+              <ListItemIcon>
+                <ArrowForwardOutlinedIcon fontSize="small" />
+              </ListItemIcon>
+              <ListItemText primary="Gavi portal" />
+            </ListItemButton>
+          )}
+          {!isGaviSection && isUnicefUser && navButton(TRAINING_LINK, 'Training material', MenuBookOutlinedIcon)}
+          {isSuperUser && navButton(ADMIN, 'Admin console', AdminPanelSettingsOutlinedIcon)}
+          {(isSuperUser || isUnicefUser) && (
             <ListItemButton
               component="a"
               href={DRP_OPEN_TICKET_URL}
