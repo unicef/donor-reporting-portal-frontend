@@ -26,12 +26,14 @@ import EmptyState from 'components/EmptyState';
 import TableLoadingRow from 'components/table/table-loading-row';
 import { selectLoading } from 'selectors/ui-flags';
 import { usePagination } from 'components/table/lib/pagination';
-import { POOLED_GRANTS, SEARCH_REPORTS, THEMATIC_GRANTS } from 'lib/constants';
+import { POOLED_GRANTS, SEARCH_REPORTS, THEMATIC_GRANTS, USERS_PORTAL } from 'lib/constants';
 
 // The donor library is only reachable from the DRP side of the portal. Keep links
 // scoped to DRP pages even if the last selected menu item came from Gavi (e.g. the
 // user returned with the browser back button instead of the "DRP" menu item).
-export const DONOR_LINK_PAGES = [SEARCH_REPORTS, POOLED_GRANTS, THEMATIC_GRANTS];
+// USERS_PORTAL is included because the same list is used to pick the donor whose
+// users are managed.
+export const DONOR_LINK_PAGES = [SEARCH_REPORTS, POOLED_GRANTS, THEMATIC_GRANTS, USERS_PORTAL];
 
 const useStyles = makeStyles(theme => ({
   root: {

@@ -7,7 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 import rootReducer from 'slices';
 import AppTheme from 'contexts/theme-provider';
 import { EmotionCssContextProvider } from 'styles/makeStyles';
-import { GAVI_REPORTS, POOLED_GRANTS, SEARCH_REPORTS } from 'lib/constants';
+import { GAVI_REPORTS, POOLED_GRANTS, SEARCH_REPORTS, USERS_PORTAL } from 'lib/constants';
 import DonorsList from './index';
 
 const donors = [{ id: 42, name: 'Test Donor', code: 'TD' }];
@@ -43,4 +43,8 @@ test('keeps the selected DRP report page', () => {
 
 test('defaults to reports when no menu item is selected', () => {
   expect(donorLinkFor('')).toHaveAttribute('href', `/${SEARCH_REPORTS}/42`);
+});
+
+test('links to user management when it was selected from the menu', () => {
+  expect(donorLinkFor(USERS_PORTAL)).toHaveAttribute('href', `/${USERS_PORTAL}/42`);
 });
