@@ -37,6 +37,7 @@ import { MatomoProvider, createInstance } from '@datapunt/matomo-tracker-react';
 import { selectConfig } from 'selectors/collections';
 import { useSelector } from 'react-redux';
 import { selectAssignedRole, selectPageName, selectUserProfile } from 'selectors/ui-flags';
+import ConfigBannerDialog from './Config-Banner-Dialog';
 
 export const useMainStyles = makeStyles(theme => ({
   root: {
@@ -97,6 +98,7 @@ export default function MainAppBar() {
   const isAssignedRole = useSelector(selectAssignedRole);
   const pageName = useSelector(selectPageName);
   const showDrawer = isAssignedRole && pageName !== 'privacy-policy';
+  const bannerMessage = config?.banner_message || config?.notice || '';
   const trackerUrl = config.tracker.site_tracker;
   const instance = React.useMemo(
     () =>
@@ -135,6 +137,7 @@ export default function MainAppBar() {
           showDrawer={showDrawer}
         />
         <Box component="main" id="main-content" tabIndex={-1} className={classes.content}>
+          <ConfigBannerDialog message={bannerMessage} />
           <div className={classes.toolbar} />
           <ContentHeader />
 

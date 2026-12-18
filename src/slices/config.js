@@ -1,11 +1,10 @@
-import {
-  createSlice
-} from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
 export const configInitialState = {
   tracker: {},
   source_id: {},
-  notice: ''
+  notice: '',
+  banner_message: ''
 };
 
 const configSlice = createSlice({
@@ -16,12 +15,17 @@ const configSlice = createSlice({
       if (typeof action.payload === 'string') {
         return {
           ...configInitialState,
-          notice: action.payload
+          notice: action.payload,
+          banner_message: action.payload
         };
       }
+      const payload = action.payload || {};
+      const banner = payload.banner_message ?? payload.notice ?? '';
       return {
         ...configInitialState,
-        ...action.payload
+        ...payload,
+        notice: banner,
+        banner_message: banner
       };
     }
   }

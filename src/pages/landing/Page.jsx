@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import {
+  Alert,
   Box,
   Button,
   Chip,
@@ -20,6 +21,8 @@ import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 import { BRAND } from 'styles/theme';
 import { getCookie } from 'api/helpers';
 import { ensureCsrfCookie } from 'lib/session-logout';
+import { getConfig } from 'api';
+import ConfigBannerDialog from 'components/Config-Banner-Dialog';
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -188,6 +191,27 @@ const features = [
 
 export default function LandingPage() {
   const classes = useStyles();
+  const [bannerMessage, setBannerMessage] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    getConfig()
+      .then((config) => {
+        if (!active || !config || typeof config !== 'object') {
+          return;
+        }
+        const message = String(config.banner_message ?? config.notice ?? '').trim();
+        if (message) {
+          setBannerMessage(message);
+        }
+      })
+      .catch(() => {
+        // Config is optional on the landing page; ignore failures.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function signIn() {
     const url = window.location.origin;
@@ -256,6 +280,11 @@ export default function LandingPage() {
               Use your UNICEF account to access the portal. You will be redirected to the secure
               sign-in service.
             </Typography>
+            {bannerMessage ? (
+              <Alert severity="warning" sx={{ mb: 3 }} role="status">
+                {bannerMessage}
+              </Alert>
+            ) : null}
             <Button
               className={classes.signInBtn}
               variant="contained"
@@ -288,6 +317,8 @@ export default function LandingPage() {
           </Link>
         </Box>
       </Box>
+
+      <ConfigBannerDialog message={bannerMessage} />
     </Box>
   );
 }
