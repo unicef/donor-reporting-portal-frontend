@@ -4,7 +4,8 @@ import {
 
 export const configInitialState = {
   tracker: {},
-  source_id: {}
+  source_id: {},
+  notice: ''
 };
 
 const configSlice = createSlice({
@@ -12,7 +13,16 @@ const configSlice = createSlice({
   initialState: configInitialState,
   reducers: {
     onReceiveConfig(state, action) {
-      return action.payload;
+      if (typeof action.payload === 'string') {
+        return {
+          ...configInitialState,
+          notice: action.payload
+        };
+      }
+      return {
+        ...configInitialState,
+        ...action.payload
+      };
     }
   }
 });

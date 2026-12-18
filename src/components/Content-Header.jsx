@@ -3,9 +3,10 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { makeStyles } from 'styles/makeStyles';
-import { Box, Typography } from '@mui/material';
+import { Alert, Box, Typography } from '@mui/material';
 import { getSubheadingFromParams } from 'lib/params';
 import { selectDonorName, selectDonorCode } from 'selectors/ui-flags';
+import { selectConfig } from 'selectors/collections';
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -19,6 +20,9 @@ const useStyles = makeStyles(theme => ({
   content: {
     minHeight: 56,
     paddingBottom: theme.spacing(1)
+  },
+  notice: {
+    marginBottom: theme.spacing(2)
   },
   header: {
     display: 'flex',
@@ -50,24 +54,33 @@ function ContentHeader({ children }) {
   const classes = useStyles();
   const donorName = useSelector(selectDonorName);
   const donorCode = useSelector(selectDonorCode);
+  const config = useSelector(selectConfig);
+  const notice = typeof config?.notice === 'string' ? config.notice.trim() : '';
   const title = getSubheadingFromParams(location.pathname, donorName, donorCode).replace(/\s+/g, ' ').trim();
 
-  if (!title) {
+  if (!title && !notice) {
     return null;
   }
 
   return (
     <Box className={`${classes.root} ${classes.content}`}>
-      <Box className={classes.header}>
-        <Box>
-          <Typography variant="overline" className={classes.eyebrow} component="p">
-            Donor reporting
-          </Typography>
-          <Typography className={classes.title} variant="h5" component="h1">
-            {title}
-          </Typography>
+      {notice ? (
+        <Alert severity="warning" className={classes.notice} role="status">
+          {notice}
+        </Alert>
+      ) : null}
+      {title ? (
+        <Box className={classes.header}>
+          <Box>
+            <Typography variant="overline" className={classes.eyebrow} component="p">
+              Donor reporting
+            </Typography>
+            <Typography className={classes.title} variant="h5" component="h1">
+              {title}
+            </Typography>
+          </Box>
         </Box>
-      </Box>
+      ) : null}
       {children}
     </Box>
   );
